@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -273,7 +274,7 @@
             padding: 8px 16px;
             font-size: 13px;
             font-family: "Courier New", monospace;
-            box-shadow: 2px 2px 5px rgba(0,0,0,0.5);
+            box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.5);
             text-align: center;
             pointer-events: none;
             opacity: 0;
@@ -430,6 +431,7 @@
         }
     </style>
 </head>
+
 <body>
 
     <div class="window">
@@ -477,6 +479,7 @@
                     <li class="dir-item active" data-room="plaza">🟢 core.sub://plaza</li>
                     <li class="dir-item" data-room="gallery">🔵 core.sub://gallery</li>
                     <li class="dir-item" data-room="void">🔴 core.sub://void</li>
+                    <li class="dir-item" data-room="backrooms">🟡 core.sub://backrooms</li>
                 </ul>
                 <div class="sidebar-title" style="margin-top: 15px;">🌐 Active Users</div>
                 <ul class="dir-list" id="activeNodesList">
@@ -485,7 +488,8 @@
                     <li class="dir-item" style="color: #404040;">• Guest_404 [Sky Throne]</li>
                 </ul>
                 <div class="sidebar-title" style="margin-top: 15px;">🗺️ Radar Minimap</div>
-                <canvas id="canvasMinimap" style="border: 2px solid var(--win-border-dark); background: #000; width: 100%; height: 120px;"></canvas>
+                <canvas id="canvasMinimap"
+                    style="border: 2px solid var(--win-border-dark); background: #000; width: 100%; height: 120px;"></canvas>
                 <div style="font-size: 10px; color: #505050; margin-top: 10px; text-align: center; font-style: italic;">
                     Press [ESC] to release mouse and click Bookmarks.
                 </div>
@@ -498,8 +502,10 @@
                     <!-- Welcome Overlay -->
                     <div class="overlay" id="startOverlay">
                         <div class="overlay-title">core.sub 3D Spatial Client</div>
-                        <div style="background: #85144b; color: #ffffff; padding: 8px 16px; font-weight: bold; border: 2px solid #ffffff; margin-bottom: 20px; font-size: 12px; max-width: 550px; font-family: monospace;">
-                            ⚠️ DEMO SPECIFICATION: This is an offline interactive showcase and product sample. Multi-node networking is simulated.
+                        <div
+                            style="background: #85144b; color: #ffffff; padding: 8px 16px; font-weight: bold; border: 2px solid #ffffff; margin-bottom: 20px; font-size: 12px; max-width: 550px; font-family: monospace;">
+                            ⚠️ DEMO SPECIFICATION: This is an offline interactive showcase and product sample.
+                            Multi-node networking is simulated.
                         </div>
                         <div class="overlay-text">
                             Welcome to core.sub (v0.9i) — Split-Level Heights & Vault Connectors.<br><br>
@@ -507,7 +513,8 @@
                             Controls:<br>
                             • Walk: [W][S][A][D] (Responsive direction-aligned movement)<br>
                             • Look: Lock mouse on canvas & move mouse to look around (press ESC to release)<br>
-                            • Secrets: Step through the painting in the Lobby corner to find the Vault and its underground tunnel shortcut!
+                            • Secrets: Step through the painting in the Lobby corner to find the Vault and its
+                            underground tunnel shortcut!
                         </div>
                         <button class="overlay-btn" id="startBtn">Connect Node</button>
                     </div>
@@ -516,7 +523,7 @@
                     <div class="help-box">
                         Controls: WASD + Mouse Look<br>
                         Click canvas to Lock mouse<br>
-                        Travel: Step on cyan columns
+                        Travel: Step on columns
                     </div>
                     <div class="hud-alert" id="hudAlert">ENTERING PORTAL: core.sub://gallery...</div>
                 </div>
@@ -524,13 +531,18 @@
                 <!-- Chat Box Console Panel -->
                 <div class="chat-panel">
                     <ul class="chat-log" id="chatLog">
-                        <li class="chat-msg"><span class="system">[System: core.sub client initiated. Retro tile and masonry textures active.]</span></li>
-                        <li class="chat-msg"><span class="system">[System: Real-time mirror, 3-story garden building, and underground tunnel active.]</span></li>
-                        <li class="chat-msg"><span class="sender">Diana_M:</span> Climb up to the rooftop deck of the building! There's a staircase leading from the second floor.</li>
-                        <li class="chat-msg"><span class="sender">Restless Egg:</span> The secret underground tunnel connects the zine vault straight to the sunken garden lounge!</li>
+                        <li class="chat-msg"><span class="system">[System: core.sub client initiated. Retro tile and
+                                masonry textures active.]</span></li>
+                        <li class="chat-msg"><span class="system">[System: Real-time mirror, 3-story garden building,
+                                and underground tunnel active.]</span></li>
+                        <li class="chat-msg"><span class="sender">Diana_M:</span> Climb up to the rooftop deck of the
+                            building! There's a staircase leading from the second floor.</li>
+                        <li class="chat-msg"><span class="sender">Restless Egg:</span> The secret underground tunnel
+                            connects the zine vault straight to the sunken garden lounge!</li>
                     </ul>
                     <div class="chat-input-container">
-                        <input type="text" class="chat-input" id="chatInput" placeholder="Send chat message to room..." autocomplete="off">
+                        <input type="text" class="chat-input" id="chatInput" placeholder="Send chat message to room..."
+                            autocomplete="off">
                         <button class="chat-send-btn" id="chatSendBtn">Send</button>
                     </div>
                 </div>
@@ -588,6 +600,33 @@
                 osc.start();
                 osc.stop(time + 0.5);
             }
+            startDrone() {
+                this.init();
+                if (!this.ctx) return;
+                if (this.droneOsc) return;
+
+                this.droneOsc = this.ctx.createOscillator();
+                this.droneGain = this.ctx.createGain();
+                this.droneOsc.type = 'sawtooth';
+                this.droneOsc.frequency.value = 60;
+                this.droneGain.gain.value = 0.012;
+
+                this.droneFilter = this.ctx.createBiquadFilter();
+                this.droneFilter.type = 'lowpass';
+                this.droneFilter.frequency.value = 120;
+
+                this.droneOsc.connect(this.droneFilter);
+                this.droneFilter.connect(this.droneGain);
+                this.droneGain.connect(this.ctx.destination);
+
+                this.droneOsc.start();
+            }
+            stopDrone() {
+                if (this.droneOsc) {
+                    try { this.droneOsc.stop(); } catch (e) { }
+                    this.droneOsc = null;
+                }
+            }
         }
         const sfx = new SoundEngine();
 
@@ -606,10 +645,12 @@
                 this.textures['mat_tile'] = this.toThreeCanvas(this.createMatTiles());
                 this.textures['mat_grass'] = this.toThreeCanvas(this.createMatGrass());
                 this.textures['mat_wood'] = this.toThreeCanvas(this.createMatWood());
-                
+
                 this.textures['mat_check'] = this.toThreeCanvas(this.createRetroCheck());
                 this.textures['mat_matrix'] = this.toThreeCanvas(this.createRetroMatrix());
-                
+                this.textures['mat_wallpaper'] = this.toThreeCanvas(this.createMatWallpaper());
+                this.textures['mat_carpet'] = this.toThreeCanvas(this.createMatCarpet());
+
                 this.textures['painting_art'] = this.toThreeCanvas(this.createPaintingSprite(1));
                 this.textures['painting_netscape'] = this.toThreeCanvas(this.createPaintingSprite(2));
 
@@ -623,6 +664,8 @@
                 this.loadOnlineTexture('mat_plaster', 'https://images.unsplash.com/photo-1533158326339-7f3cf2404354?auto=format&fit=crop&w=512&q=80');
                 this.loadOnlineTexture('mat_check', 'https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=512&q=80');
                 this.loadOnlineTexture('mat_matrix', 'https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?auto=format&fit=crop&w=512&q=80');
+                this.loadOnlineTexture('mat_wallpaper', 'https://images.unsplash.com/photo-1560185127-6a2806847970?auto=format&fit=crop&w=512&q=80');
+                this.loadOnlineTexture('mat_carpet', 'https://images.unsplash.com/photo-1600121848594-d8644e57abab?auto=format&fit=crop&w=512&q=80');
             }
 
             loadOnlineTexture(key, url) {
@@ -633,13 +676,13 @@
                         texture.wrapT = THREE.RepeatWrapping;
                         texture.magFilter = THREE.LinearFilter;
                         texture.minFilter = THREE.LinearMipmapLinearFilter;
-                        
+
                         if (this.textures[key]) {
                             texture.repeat.copy(this.textures[key].repeat);
                         }
-                        
+
                         this.textures[key] = texture;
-                        
+
                         if (window.gameInstance) {
                             window.gameInstance.updateMaterialsTexture(key, texture);
                         }
@@ -664,28 +707,28 @@
                 let canvas = document.createElement('canvas');
                 canvas.width = 256; canvas.height = 256;
                 let ctx = canvas.getContext('2d');
-                ctx.fillStyle = '#6d4c41'; ctx.fillRect(0,0,256,256);
+                ctx.fillStyle = '#6d4c41'; ctx.fillRect(0, 0, 256, 256);
                 ctx.strokeStyle = '#4e342e'; ctx.lineWidth = 4;
-                for(let y=0; y<16; y++) {
+                for (let y = 0; y < 16; y++) {
                     let offset = (y % 2 === 0) ? 16 : 0;
                     ctx.beginPath();
-                    ctx.moveTo(0, y*16); ctx.lineTo(256, y*16);
+                    ctx.moveTo(0, y * 16); ctx.lineTo(256, y * 16);
                     ctx.stroke();
-                    for(let x=0; x<8; x++) {
+                    for (let x = 0; x < 8; x++) {
                         ctx.beginPath();
-                        ctx.moveTo(x*32 + offset, y*16); ctx.lineTo(x*32 + offset, (y+1)*16);
+                        ctx.moveTo(x * 32 + offset, y * 16); ctx.lineTo(x * 32 + offset, (y + 1) * 16);
                         ctx.stroke();
                     }
                 }
-                let imgData = ctx.getImageData(0,0,256,256);
+                let imgData = ctx.getImageData(0, 0, 256, 256);
                 let data = imgData.data;
-                for(let i=0; i<data.length; i+=4) {
+                for (let i = 0; i < data.length; i += 4) {
                     let noise = (Math.random() - 0.5) * 45;
                     data[i] = Math.max(0, Math.min(255, data[i] + noise));
-                    data[i+1] = Math.max(0, Math.min(255, data[i+1] + noise*0.8));
-                    data[i+2] = Math.max(0, Math.min(255, data[i+2] + noise*0.6));
+                    data[i + 1] = Math.max(0, Math.min(255, data[i + 1] + noise * 0.8));
+                    data[i + 2] = Math.max(0, Math.min(255, data[i + 2] + noise * 0.6));
                 }
-                ctx.putImageData(imgData,0,0);
+                ctx.putImageData(imgData, 0, 0);
                 return canvas;
             }
 
@@ -693,21 +736,21 @@
                 let canvas = document.createElement('canvas');
                 canvas.width = 256; canvas.height = 256;
                 let ctx = canvas.getContext('2d');
-                ctx.fillStyle = '#b0bec5'; ctx.fillRect(0,0,256,256);
+                ctx.fillStyle = '#b0bec5'; ctx.fillRect(0, 0, 256, 256);
                 ctx.strokeStyle = '#78909c'; ctx.lineWidth = 3;
                 ctx.beginPath();
                 ctx.moveTo(0, 128); ctx.lineTo(256, 128);
                 ctx.moveTo(128, 0); ctx.lineTo(128, 256);
                 ctx.stroke();
-                let imgData = ctx.getImageData(0,0,256,256);
+                let imgData = ctx.getImageData(0, 0, 256, 256);
                 let data = imgData.data;
-                for(let i=0; i<data.length; i+=4) {
+                for (let i = 0; i < data.length; i += 4) {
                     let noise = (Math.random() - 0.5) * 35;
                     data[i] = Math.max(0, Math.min(255, data[i] + noise));
-                    data[i+1] = Math.max(0, Math.min(255, data[i+1] + noise));
-                    data[i+2] = Math.max(0, Math.min(255, data[i+2] + noise));
+                    data[i + 1] = Math.max(0, Math.min(255, data[i + 1] + noise));
+                    data[i + 2] = Math.max(0, Math.min(255, data[i + 2] + noise));
                 }
-                ctx.putImageData(imgData,0,0);
+                ctx.putImageData(imgData, 0, 0);
                 return canvas;
             }
 
@@ -715,22 +758,22 @@
                 let canvas = document.createElement('canvas');
                 canvas.width = 256; canvas.height = 256;
                 let ctx = canvas.getContext('2d');
-                ctx.fillStyle = '#eceff1'; ctx.fillRect(0,0,256,256);
+                ctx.fillStyle = '#eceff1'; ctx.fillRect(0, 0, 256, 256);
                 ctx.fillStyle = '#cfd8dc';
-                for(let i=0; i<8; i++) {
+                for (let i = 0; i < 8; i++) {
                     ctx.beginPath();
-                    ctx.arc(Math.random()*256, Math.random()*256, Math.random()*40 + 15, 0, Math.PI*2);
+                    ctx.arc(Math.random() * 256, Math.random() * 256, Math.random() * 40 + 15, 0, Math.PI * 2);
                     ctx.fill();
                 }
-                let imgData = ctx.getImageData(0,0,256,256);
+                let imgData = ctx.getImageData(0, 0, 256, 256);
                 let data = imgData.data;
-                for(let i=0; i<data.length; i+=4) {
+                for (let i = 0; i < data.length; i += 4) {
                     let noise = (Math.random() - 0.5) * 15;
                     data[i] = Math.max(0, Math.min(255, data[i] + noise));
-                    data[i+1] = Math.max(0, Math.min(255, data[i+1] + noise));
-                    data[i+2] = Math.max(0, Math.min(255, data[i+2] + noise));
+                    data[i + 1] = Math.max(0, Math.min(255, data[i + 1] + noise));
+                    data[i + 2] = Math.max(0, Math.min(255, data[i + 2] + noise));
                 }
-                ctx.putImageData(imgData,0,0);
+                ctx.putImageData(imgData, 0, 0);
                 return canvas;
             }
 
@@ -738,20 +781,20 @@
                 let canvas = document.createElement('canvas');
                 canvas.width = 128; canvas.height = 128;
                 let ctx = canvas.getContext('2d');
-                ctx.fillStyle = '#cfd8dc'; ctx.fillRect(0,0,128,128);
+                ctx.fillStyle = '#cfd8dc'; ctx.fillRect(0, 0, 128, 128);
                 ctx.strokeStyle = '#90a4ae'; ctx.lineWidth = 2;
-                ctx.strokeRect(0,0,128,128);
-                ctx.strokeRect(64,0,64,64);
-                ctx.strokeRect(0,64,64,64);
-                let imgData = ctx.getImageData(0,0,128,128);
+                ctx.strokeRect(0, 0, 128, 128);
+                ctx.strokeRect(64, 0, 64, 64);
+                ctx.strokeRect(0, 64, 64, 64);
+                let imgData = ctx.getImageData(0, 0, 128, 128);
                 let data = imgData.data;
-                for(let i=0; i<data.length; i+=4) {
+                for (let i = 0; i < data.length; i += 4) {
                     let noise = (Math.random() - 0.5) * 20;
                     data[i] = Math.max(0, Math.min(255, data[i] + noise));
-                    data[i+1] = Math.max(0, Math.min(255, data[i+1] + noise));
-                    data[i+2] = Math.max(0, Math.min(255, data[i+2] + noise));
+                    data[i + 1] = Math.max(0, Math.min(255, data[i + 1] + noise));
+                    data[i + 2] = Math.max(0, Math.min(255, data[i + 2] + noise));
                 }
-                ctx.putImageData(imgData,0,0);
+                ctx.putImageData(imgData, 0, 0);
                 return canvas;
             }
 
@@ -759,16 +802,16 @@
                 let canvas = document.createElement('canvas');
                 canvas.width = 256; canvas.height = 256;
                 let ctx = canvas.getContext('2d');
-                ctx.fillStyle = '#33691e'; ctx.fillRect(0,0,256,256);
-                let imgData = ctx.getImageData(0,0,256,256);
+                ctx.fillStyle = '#33691e'; ctx.fillRect(0, 0, 256, 256);
+                let imgData = ctx.getImageData(0, 0, 256, 256);
                 let data = imgData.data;
-                for(let i=0; i<data.length; i+=4) {
+                for (let i = 0; i < data.length; i += 4) {
                     let noise = (Math.random() - 0.5) * 40;
-                    data[i] = Math.max(0, Math.min(255, data[i] + noise*0.5));
-                    data[i+1] = Math.max(0, Math.min(255, data[i+1] + noise));
-                    data[i+2] = Math.max(0, Math.min(255, data[i+2] + noise*0.3));
+                    data[i] = Math.max(0, Math.min(255, data[i] + noise * 0.5));
+                    data[i + 1] = Math.max(0, Math.min(255, data[i + 1] + noise));
+                    data[i + 2] = Math.max(0, Math.min(255, data[i + 2] + noise * 0.3));
                 }
-                ctx.putImageData(imgData,0,0);
+                ctx.putImageData(imgData, 0, 0);
                 return canvas;
             }
 
@@ -776,19 +819,19 @@
                 let canvas = document.createElement('canvas');
                 canvas.width = 128; canvas.height = 128;
                 let ctx = canvas.getContext('2d');
-                ctx.fillStyle = '#5d4037'; ctx.fillRect(0,0,128,128);
+                ctx.fillStyle = '#5d4037'; ctx.fillRect(0, 0, 128, 128);
                 ctx.fillStyle = '#3e2723';
                 ctx.fillRect(0, 0, 128, 8);
                 ctx.fillRect(0, 60, 128, 8);
-                let imgData = ctx.getImageData(0,0,128,128);
+                let imgData = ctx.getImageData(0, 0, 128, 128);
                 let data = imgData.data;
-                for(let i=0; i<data.length; i+=4) {
+                for (let i = 0; i < data.length; i += 4) {
                     let noise = (Math.random() - 0.5) * 20;
                     data[i] = Math.max(0, Math.min(255, data[i] + noise));
-                    data[i+1] = Math.max(0, Math.min(255, data[i+1] + noise*0.8));
-                    data[i+2] = Math.max(0, Math.min(255, data[i+2] + noise*0.6));
+                    data[i + 1] = Math.max(0, Math.min(255, data[i + 1] + noise * 0.8));
+                    data[i + 2] = Math.max(0, Math.min(255, data[i + 2] + noise * 0.6));
                 }
-                ctx.putImageData(imgData,0,0);
+                ctx.putImageData(imgData, 0, 0);
                 return canvas;
             }
 
@@ -796,11 +839,11 @@
                 let canvas = document.createElement('canvas');
                 canvas.width = 128; canvas.height = 128;
                 let ctx = canvas.getContext('2d');
-                ctx.fillStyle = '#ff007f'; ctx.fillRect(0,0,128,128);
+                ctx.fillStyle = '#ff007f'; ctx.fillRect(0, 0, 128, 128);
                 ctx.fillStyle = '#000000';
-                for(let y=0; y<8; y++) {
-                    for(let x=0; x<8; x++) {
-                        if((x+y)%2 === 0) ctx.fillRect(x*16, y*16, 16, 16);
+                for (let y = 0; y < 8; y++) {
+                    for (let x = 0; x < 8; x++) {
+                        if ((x + y) % 2 === 0) ctx.fillRect(x * 16, y * 16, 16, 16);
                     }
                 }
                 return canvas;
@@ -810,10 +853,10 @@
                 let canvas = document.createElement('canvas');
                 canvas.width = 128; canvas.height = 128;
                 let ctx = canvas.getContext('2d');
-                ctx.fillStyle = '#0a0518'; ctx.fillRect(0,0,128,128);
+                ctx.fillStyle = '#0a0518'; ctx.fillRect(0, 0, 128, 128);
                 ctx.strokeStyle = '#00ff66'; ctx.lineWidth = 2;
-                ctx.strokeRect(0,0,128,128);
-                ctx.strokeRect(32,32,64,64);
+                ctx.strokeRect(0, 0, 128, 128);
+                ctx.strokeRect(32, 32, 64, 64);
                 return canvas;
             }
 
@@ -821,10 +864,10 @@
                 let canvas = document.createElement('canvas');
                 canvas.width = 128; canvas.height = 128;
                 let ctx = canvas.getContext('2d');
-                ctx.fillStyle = '#d4d0c8'; ctx.fillRect(0,0,128,128);
+                ctx.fillStyle = '#d4d0c8'; ctx.fillRect(0, 0, 128, 128);
                 ctx.strokeStyle = '#000000'; ctx.lineWidth = 3;
-                ctx.strokeRect(0,0,128,128);
-                ctx.fillStyle = '#000080'; ctx.fillRect(5,5,118,20);
+                ctx.strokeRect(0, 0, 128, 128);
+                ctx.fillStyle = '#000080'; ctx.fillRect(5, 5, 118, 20);
                 if (type === 1) {
                     ctx.fillStyle = '#d81b60';
                     ctx.beginPath(); ctx.arc(64, 75, 25, 0, Math.PI, true); ctx.closePath(); ctx.fill();
@@ -841,6 +884,55 @@
                 }
                 return canvas;
             }
+
+            createMatWallpaper() {
+                let canvas = document.createElement('canvas');
+                canvas.width = 128; canvas.height = 128;
+                let ctx = canvas.getContext('2d');
+                ctx.fillStyle = '#eedc82'; ctx.fillRect(0, 0, 128, 128); // Yellowish beige base
+                ctx.strokeStyle = '#d4b26f'; ctx.lineWidth = 1;
+                for (let x = 0; x < 128; x += 32) {
+                    ctx.beginPath();
+                    ctx.moveTo(x, 0); ctx.lineTo(x, 128);
+                    ctx.stroke();
+                    for (let y = 16; y < 128; y += 32) {
+                        ctx.beginPath();
+                        ctx.moveTo(x - 8, y);
+                        ctx.lineTo(x, y - 8);
+                        ctx.lineTo(x + 8, y);
+                        ctx.lineTo(x, y + 8);
+                        ctx.closePath();
+                        ctx.stroke();
+                    }
+                }
+                let imgData = ctx.getImageData(0, 0, 128, 128);
+                let data = imgData.data;
+                for (let i = 0; i < data.length; i += 4) {
+                    let noise = (Math.random() - 0.5) * 12;
+                    data[i] = Math.max(0, Math.min(255, data[i] + noise));
+                    data[i + 1] = Math.max(0, Math.min(255, data[i + 1] + noise));
+                    data[i + 2] = Math.max(0, Math.min(255, data[i + 2] + noise));
+                }
+                ctx.putImageData(imgData, 0, 0);
+                return canvas;
+            }
+
+            createMatCarpet() {
+                let canvas = document.createElement('canvas');
+                canvas.width = 128; canvas.height = 128;
+                let ctx = canvas.getContext('2d');
+                ctx.fillStyle = '#a1887f'; ctx.fillRect(0, 0, 128, 128); // Dull brown base
+                let imgData = ctx.getImageData(0, 0, 128, 128);
+                let data = imgData.data;
+                for (let i = 0; i < data.length; i += 4) {
+                    let noise = (Math.random() - 0.5) * 22;
+                    data[i] = Math.max(0, Math.min(255, data[i] + noise));
+                    data[i + 1] = Math.max(0, Math.min(255, data[i + 1] + noise));
+                    data[i + 2] = Math.max(0, Math.min(255, data[i + 2] + noise));
+                }
+                ctx.putImageData(imgData, 0, 0);
+                return canvas;
+            }
         }
         const texLoader = new RetroTextureGenerator();
         texLoader.generateAll();
@@ -850,20 +942,20 @@
             constructor() {
                 this.container = document.getElementById('viewport3d');
                 this.canvas = document.getElementById('canvas3d');
-                
+
                 this.width = this.container.clientWidth;
                 this.height = this.container.clientHeight;
-                
+
                 this.clock = new THREE.Clock();
                 this.keys = {};
                 this.isPointerLocked = false;
-                
+
                 this.scene = new THREE.Scene();
-                this.camera = new THREE.PerspectiveCamera(60, this.width / this.height, 0.1, 220); 
+                this.camera = new THREE.PerspectiveCamera(60, this.width / this.height, 0.1, 220);
                 this.renderer = new THREE.WebGLRenderer({ canvas: this.canvas, antialias: true });
                 this.renderer.setSize(this.width, this.height);
                 this.renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-                
+
                 this.player = {
                     yaw: -Math.PI / 2,
                     pitch: 0,
@@ -871,11 +963,11 @@
                     height: 1.65,
                     radius: 0.4,
                     position: new THREE.Vector3(-4, 1.65, 0),
-                    velocity: new THREE.Vector3(0,0,0)
+                    velocity: new THREE.Vector3(0, 0, 0)
                 };
-                
+
                 this.currentRoomKey = 'plaza';
-                
+
                 this.wallMeshes = [];
                 this.colliders = [];
                 this.platforms = [];
@@ -887,7 +979,7 @@
                 this.restlessEgg = null;
                 this.playerAvatar = null;
                 this.ezequielDir = 1;
-                
+
                 this.mirrorCamera = null;
                 this.mirrors = [];
                 this.fountainParticles = [];
@@ -897,11 +989,11 @@
                 this.setupKeyboard();
                 this.setupResize();
                 this.initMinimap();
-                
+
                 this.raycaster = new THREE.Raycaster(); // Raycasting for sloped physics
-                
+
                 this.buildMap(this.currentRoomKey);
-                
+
                 this.animate = this.animate.bind(this);
                 this.animate();
             }
@@ -925,7 +1017,7 @@
 
             buildMap(roomKey) {
                 sfx.playTeleport();
-                
+
                 // Cleanup prior scene elements
                 this.wallMeshes.forEach(mesh => this.scene.remove(mesh));
                 this.sculptures.forEach(s => this.scene.remove(s));
@@ -941,7 +1033,7 @@
                 if (this.fountainParticles) {
                     this.fountainParticles.forEach(p => this.scene.remove(p));
                 }
-                
+
                 this.wallMeshes = [];
                 this.colliders = [];
                 this.platforms = [];
@@ -952,10 +1044,11 @@
                 this.mirrors = [];
                 this.fountainParticles = [];
                 this.playerAvatar = null;
-                
+                sfx.stopDrone();
+
                 this.currentRoomKey = roomKey;
-                this.player.velocity.set(0,0,0);
-                
+                this.player.velocity.set(0, 0, 0);
+
                 if (roomKey === 'plaza') {
                     this.scene.background = new THREE.Color(0xaaccff);
                     this.scene.fog = new THREE.FogExp2(0xaaccff, 0.03);
@@ -968,6 +1061,11 @@
                     this.scene.background = new THREE.Color(0x020206);
                     this.scene.fog = new THREE.FogExp2(0x020206, 0.05);
                     this.buildVoidNode();
+                } else if (roomKey === 'backrooms') {
+                    this.scene.background = new THREE.Color(0x3e2d1d);
+                    this.scene.fog = new THREE.FogExp2(0x3e2d1d, 0.08); // Dense fog for endless hallways!
+                    this.buildBackroomsNode();
+                    sfx.startDrone();
                 }
 
                 let address = `core.sub://${roomKey}`;
@@ -982,11 +1080,11 @@
                 const geo = new THREE.BoxGeometry(w, h, d);
                 const mat = new THREE.MeshLambertMaterial({ map: texLoader.textures[texKey] });
                 mat.userData = { key: texKey };
-                
+
                 const mesh = new THREE.Mesh(geo, mat);
                 mesh.position.set(x, y, z);
                 mesh.rotation.y = rotY;
-                
+
                 this.scene.add(mesh);
                 this.wallMeshes.push(mesh);
 
@@ -1002,11 +1100,11 @@
                 const geo = new THREE.BoxGeometry(w, h, d);
                 const mat = new THREE.MeshLambertMaterial({ map: texLoader.textures[texKey] });
                 mat.userData = { key: texKey };
-                
+
                 const mesh = new THREE.Mesh(geo, mat);
                 mesh.position.set(x, y, z);
                 mesh.rotation.y = rotY;
-                
+
                 this.scene.add(mesh);
                 this.wallMeshes.push(mesh);
                 this.platforms.push(mesh); // Track Mesh object directly for raycasting
@@ -1021,10 +1119,10 @@
                 trunk.position.y = 0.9;
                 group.add(trunk);
 
-                const foliageMat = new THREE.MeshLambertMaterial({ color: 0x33691e, flatShading: true });
-                for(let i=0; i<3; i++) {
-                    const leaf = new THREE.Mesh(new THREE.ConeGeometry(0.8 - i*0.2, 1.2, 5), foliageMat);
-                    leaf.position.y = 1.6 + i*0.6;
+                const foliageMat = new THREE.MeshStandardMaterial({ color: 0x33691e, flatShading: true, roughness: 0.85 });
+                for (let i = 0; i < 3; i++) {
+                    const leaf = new THREE.Mesh(new THREE.ConeGeometry(0.8 - i * 0.2, 1.2, 5), foliageMat);
+                    leaf.position.y = 1.6 + i * 0.6;
                     group.add(leaf);
                 }
                 group.position.set(x, 0, z);
@@ -1047,7 +1145,7 @@
                 textCtx.strokeStyle = '#ffffff';
                 textCtx.lineWidth = 4;
                 textCtx.strokeRect(0, 0, 256, 64);
-                
+
                 textCtx.font = 'bold 15px Courier New';
                 textCtx.fillStyle = '#ffffff';
                 textCtx.textAlign = 'center';
@@ -1107,18 +1205,18 @@
                 const stepMat = new THREE.MeshLambertMaterial({ map: texLoader.textures['mat_wood'] });
                 stepMat.userData = { key: 'mat_wood' };
                 const heightDifference = (endY - startY) / stepsCount;
-                
+
                 for (let i = 0; i < stepsCount; i++) {
                     const angle = i * 0.38 + rotY;
                     const radius = 1.5;
                     const sx = x + Math.cos(angle) * radius * 0.5;
                     const sz = z + Math.sin(angle) * radius * 0.5;
-                    const sy = startY + i * heightDifference + heightDifference/2;
+                    const sy = startY + i * heightDifference + heightDifference / 2;
 
                     const step = new THREE.Mesh(new THREE.BoxGeometry(1.6, 0.2, 0.65), stepMat);
                     step.position.set(sx, sy, sz);
                     step.rotation.y = -angle;
-                    
+
                     this.scene.add(step);
                     this.wallMeshes.push(step);
                     this.platforms.push(step); // Track Mesh directly
@@ -1132,7 +1230,7 @@
                 const renderTarget = new THREE.WebGLRenderTarget(512, 512);
                 renderTarget.texture.wrapS = THREE.RepeatWrapping;
                 renderTarget.texture.repeat.x = -1; // Correct horizontal mirroring
-                
+
                 const mirrorMat = new THREE.MeshBasicMaterial({ map: renderTarget.texture });
                 const mesh = new THREE.Mesh(mirrorGeo, mirrorMat);
                 mesh.position.set(x, y, z);
@@ -1144,26 +1242,26 @@
                 const frameMat = new THREE.MeshLambertMaterial({ map: texLoader.textures['mat_wood'] });
                 const frameGroup = new THREE.Group();
                 const thick = 0.22;
-                
+
                 // Top & Bottom rails
                 const tbGeo = new THREE.BoxGeometry(w + thick * 2, thick, thick);
                 const top = new THREE.Mesh(tbGeo, frameMat);
                 top.position.y = h / 2 + thick / 2;
                 const bot = new THREE.Mesh(tbGeo, frameMat);
                 bot.position.y = -h / 2 - thick / 2;
-                
+
                 // Left & Right stiles
                 const lrGeo = new THREE.BoxGeometry(thick, h, thick);
                 const left = new THREE.Mesh(lrGeo, frameMat);
                 left.position.x = -w / 2 - thick / 2;
                 const right = new THREE.Mesh(lrGeo, frameMat);
                 right.position.x = w / 2 + thick / 2;
-                
+
                 frameGroup.add(top);
                 frameGroup.add(bot);
                 frameGroup.add(left);
                 frameGroup.add(right);
-                
+
                 frameGroup.position.set(x, y, z);
                 frameGroup.rotation.y = rotY;
                 this.scene.add(frameGroup);
@@ -1183,6 +1281,7 @@
 
                 if (!this.mirrorCamera) {
                     this.mirrorCamera = new THREE.PerspectiveCamera(60, 1.0, 0.1, 100);
+                    this.mirrorCamera.layers.enable(1); // Allow mirror camera to render player avatar
                     this.scene.add(this.mirrorCamera);
                 }
             }
@@ -1219,8 +1318,8 @@
                 this.wallMeshes.push(lobbyCeil);
 
                 // Main boundaries
-                this.addWall(24, 5.0, 0.4, -12, 2.5, -15, 0); 
-                this.addWall(24, 5.0, 0.4, -12, 2.5, 15, 0);  
+                this.addWall(24, 5.0, 0.4, -12, 2.5, -15, 0);
+                this.addWall(24, 5.0, 0.4, -12, 2.5, 15, 0);
 
                 // Split lobby left wall into two segments to create an open doorway for the secret passage
                 this.addWall(0.4, 5.0, 0.5, -24.0, 2.5, -14.75, 0, 'mat_plaster'); // Back small piece
@@ -1257,13 +1356,13 @@
                 // Inside walls use matrix texture (split to allow tunnel passage)
                 this.addWall(0.2, 2.4, 1.2, -3.9, 1.2, -14.4, 0, 'mat_matrix'); // Back segment
                 this.addWall(0.2, 2.4, 2.2, -3.9, 1.2, -10.1, 0, 'mat_matrix'); // Front segment
-                
+
                 // Server room equipment table
                 this.addPlatform(2.5, 0.85, 1.2, -2.0, 0.425, -12.0, 0, 'mat_concrete');
 
                 // --- DIVIDED LOBBY ROOM 2: Mahogany Library (Under Mezzanine, X = -23 to -13, Z = 9 to 13) ---
                 this.addWall(10.0, 2.2, 0.2, -18.0, 1.1, 8.0, 0, 'mat_wood'); // Wall partition
-                
+
                 // Library study desk
                 this.addPlatform(3.2, 0.75, 1.6, -18.0, 0.375, 11.0, 0, 'mat_wood');
 
@@ -1291,7 +1390,7 @@
                 this.addWall(0.4, 3.6, 24.0, 28.0, 1.8, 0.0, 0, 'mat_brick');   // Right
                 this.addWall(0.4, 3.6, 8.0, 16.0, 1.8, -8.0, 0, 'mat_brick');   // Left
                 this.addWall(0.4, 3.6, 8.0, 16.0, 1.8, 8.0, 0, 'mat_brick');
-                
+
                 // Detailed 3D Windows built into walls
                 const glassMat = new THREE.MeshBasicMaterial({ color: 0xe0f7fa, transparent: true, opacity: 0.45, side: THREE.DoubleSide });
                 // Floor 1 Window
@@ -1320,7 +1419,7 @@
                 this.addPlatform(12.0, 0.4, 24.0, 22.0, 3.6, 0.0, 0, 'mat_tile');
                 // Floor 2 Railing
                 this.addWall(12.0, 1.2, 0.2, 22.0, 4.2, 11.9, 0, 'mat_wood');
-                
+
                 // Floor 3 (Roof Deck platform, Y = 6.8)
                 this.addPlatform(12.0, 0.4, 24.0, 22.0, 6.8, 0.0, 0, 'mat_concrete');
                 // Floor 3 Railing (Brick fence)
@@ -1339,7 +1438,7 @@
                 // Steps leading down from Garden level (Y = 0) to Lounge (Y = -0.6)
                 this.addPlatform(2.0, 0.2, 6.0, 12.0, -0.2, -10.0, 0, 'mat_concrete');
                 this.addPlatform(2.0, 0.2, 6.0, 11.0, -0.4, -10.0, 0, 'mat_concrete');
-                
+
                 // Sunroom outer bounds walls (varying heights!)
                 this.addWall(8.0, 3.5, 0.3, 8.0, 1.75, -7.0, 0, 'mat_plaster'); // Lower front wall (height = 3.5)
                 this.addWall(0.3, 5.0, 4.2, 4.0, 2.5, -9.1, 0, 'mat_plaster');   // High side wall (split/shortened to allow tunnel exit)
@@ -1445,7 +1544,7 @@
 
                 // --- SECRET PLACE: Underground Zine Vault & Secret Tunnel ---
                 // Fake wall segment has registerCollider = FALSE
-                this.addWall(0.2, 5.0, 4.0, -23.85, 2.5, -12.5, 0, 'mat_wood', false); 
+                this.addWall(0.2, 5.0, 4.0, -23.85, 2.5, -12.5, 0, 'mat_wood', false);
 
                 // Hidden painting sprite acting as the secret gate
                 const gatePaintingMat = new THREE.MeshBasicMaterial({ map: texLoader.textures['painting_netscape'] });
@@ -1456,18 +1555,18 @@
                 this.wallMeshes.push(gatePainting);
 
                 // The Secret Chamber floor
-                this.addPlatform(8.0, 0.4, 6.0, -28.0, 0.0, -12.5, 0, 'mat_matrix'); 
+                this.addPlatform(8.0, 0.4, 6.0, -28.0, 0.0, -12.5, 0, 'mat_matrix');
                 // Secret room bounds
                 this.addWall(8.0, 4.0, 0.4, -28.0, 2.0, -15.5, 0, 'mat_brick');
                 this.addWall(8.0, 4.0, 0.4, -28.0, 2.0, -9.5, 0, 'mat_brick');
                 this.addWall(0.4, 4.0, 6.0, -32.0, 2.0, -12.5, 0, 'mat_brick');
-                
+
                 // Secret item (Glowing Netscape box)
                 const secMat = new THREE.MeshBasicMaterial({ map: texLoader.textures['painting_netscape'] });
                 const secBox = new THREE.Mesh(new THREE.BoxGeometry(1.2, 1.2, 1.2), secMat);
                 secBox.position.set(-28.0, 1.6, -12.5);
                 this.scene.add(secBox);
-                this.sculptures.push(secBox); 
+                this.sculptures.push(secBox);
 
                 const secSign = this.createPortalSign("Internet Core: Secret Vault");
                 secSign.position.set(-28.0, 2.6, -12.5);
@@ -1536,15 +1635,15 @@
                 const eggGeo = this.createEggGeometry();
                 const eggMat = new THREE.MeshStandardMaterial({ color: 0xffa726, roughness: 0.15 });
                 const eggMesh = new THREE.Mesh(eggGeo, eggMat);
-                eggMesh.position.y = 0.55; 
+                eggMesh.position.y = 0.55;
                 this.restlessEgg = new THREE.Group();
                 this.restlessEgg.add(eggMesh);
-                
+
                 const textCanvas = document.createElement('canvas');
                 textCanvas.width = 128; textCanvas.height = 32;
                 const textCtx = textCanvas.getContext('2d');
-                textCtx.fillStyle = 'rgba(0,0,0,0.75)'; textCtx.fillRect(0,0,128,32);
-                textCtx.strokeStyle = '#ffffff'; textCtx.strokeRect(0,0,128,32);
+                textCtx.fillStyle = 'rgba(0,0,0,0.75)'; textCtx.fillRect(0, 0, 128, 32);
+                textCtx.strokeStyle = '#ffffff'; textCtx.strokeRect(0, 0, 128, 32);
                 textCtx.font = '13px Courier New'; textCtx.fillStyle = '#ffffff';
                 textCtx.fillText("Restless Egg", 16, 20);
                 const textTex = new THREE.CanvasTexture(textCanvas);
@@ -1590,10 +1689,10 @@
                 const colGeo = new THREE.CylinderGeometry(0.6, 0.6, 5.0, 12);
                 const colMat = new THREE.MeshLambertMaterial({ map: texLoader.textures['mat_concrete'] });
                 colMat.userData = { key: 'mat_concrete' };
-                
+
                 const corners = [
-                    {x: -11, z: -11}, {x: 11, z: -11},
-                    {x: -11, z: 11}, {x: 11, z: 11}
+                    { x: -11, z: -11 }, { x: 11, z: -11 },
+                    { x: -11, z: 11 }, { x: 11, z: 11 }
                 ];
                 corners.forEach(c => {
                     const pillar = new THREE.Mesh(colGeo, colMat);
@@ -1610,7 +1709,7 @@
                 this.addWall(24, 5.0, 0.4, 0, 2.5, -12, 0, 'mat_brick'); // Back
                 this.addWall(8.0, 5.0, 0.4, -8.0, 2.5, 12.0, 0, 'mat_brick'); // Front Left piece
                 this.addWall(8.0, 5.0, 0.4, 8.0, 2.5, 12.0, 0, 'mat_brick');  // Front Right piece
-                
+
                 // Left & Right boundary walls (with doors to wings)
                 this.addWall(0.4, 5.0, 8.0, -12.0, 2.5, -8.0, 0, 'mat_brick');
                 this.addWall(0.4, 5.0, 8.0, -12.0, 2.5, 8.0, 0, 'mat_brick');
@@ -1623,7 +1722,7 @@
                 this.addWall(16.0, 4.0, 0.4, -20.0, 2.0, -8.0, 0, 'mat_plaster'); // Back wall
                 this.addWall(16.0, 4.0, 0.4, -20.0, 2.0, 8.0, 0, 'mat_plaster');  // Front wall
                 this.addWall(0.4, 4.0, 16.0, -28.0, 2.0, 0.0, 0, 'mat_plaster');  // Left far wall
-                
+
                 // --- EAST WING: Restless Egg Nest (X = 12 to 28, Z = -8 to 8) ---
                 this.addPlatform(16.0, 0.4, 16.0, 20.0, 0.0, 0.0, 0, 'mat_grass'); // Grass floor
                 // East wing walls
@@ -1645,6 +1744,9 @@
                 this.addPlatform(22.0, 0.2, 3.0, 0.0, 3.5, -9.5, 0, 'mat_wood');
                 this.addPlatform(22.0, 0.2, 3.0, 0.0, 3.5, 9.5, 0, 'mat_wood');
 
+                // Connecting bridge walkway to link the center spiral staircase landing to the ring catwalks
+                this.addPlatform(3.0, 0.2, 22.0, 0.0, 3.5, 0.0, 0, 'mat_wood');
+
                 // Center Spiral Staircase to climb onto Floor 2 walkways
                 this.addStaircase(0.0, 4.0, 0.0, 3.5, 12, 0);
 
@@ -1655,7 +1757,7 @@
                 this.addWall(16.0, 3.5, 0.4, -20.0, 5.25, 8.0, 0, 'mat_plaster');  // Front wall
                 this.addWall(0.4, 3.5, 16.0, -28.0, 5.25, 0.0, 0, 'mat_plaster');  // Far left wall
                 this.addPlatform(16.0, 0.2, 16.0, -20.0, 7.0, 0.0, 0, 'mat_concrete'); // Ceiling
-                
+
                 // BoomBox display table
                 this.addPlatform(3.0, 0.7, 1.5, -20.0, 3.85, 0.0, 0, 'mat_wood');
 
@@ -1664,7 +1766,7 @@
                 this.addWall(16.0, 3.5, 0.4, 20.0, 5.25, -8.0, 0, 'mat_brick'); // Back wall
                 this.addWall(16.0, 3.5, 0.4, 20.0, 5.25, 8.0, 0, 'mat_brick');  // Front wall
                 this.addWall(0.4, 3.5, 16.0, 28.0, 5.25, 0.0, 0, 'mat_brick');  // Far right wall
-                
+
                 // Lantern display pedestal
                 this.addPlatform(1.5, 0.65, 1.5, 20.0, 3.825, 0.0, 0, 'mat_concrete');
 
@@ -1678,9 +1780,13 @@
                 // --- FLOOR 3: ROOFTOP OBSERVE DECK (Y = 7.0) ---
                 // Spiral staircase climbing from East Mezzanine to Floor 3 Rooftop
                 this.addStaircase(20.0, 4.0, 3.5, 7.0, 12, 0);
-                
-                // Rooftop deck floor
-                this.addPlatform(16.0, 0.4, 16.0, 20.0, 7.0, 0.0, 0, 'mat_concrete');
+
+                // Rooftop deck floor split to leave a stairwell opening in the center (from X = 18 to 22, Z = -3.5 to 3.5)
+                this.addPlatform(6.0, 0.4, 16.0, 15.0, 7.0, 0.0, 0, 'mat_concrete'); // Left segment (X = 12 to 18)
+                this.addPlatform(6.0, 0.4, 16.0, 25.0, 7.0, 0.0, 0, 'mat_concrete'); // Right segment (X = 22 to 28)
+                this.addPlatform(4.0, 0.4, 4.5, 20.0, 7.0, -5.75, 0, 'mat_concrete'); // Back connector (Z = -8 to -3.5)
+                this.addPlatform(4.0, 0.4, 4.5, 20.0, 7.0, 5.75, 0, 'mat_concrete');  // Front connector (Z = 3.5 to 8)
+
                 // Brick safety railing
                 this.addWall(16.0, 1.0, 0.2, 20.0, 7.5, -7.9, 0, 'mat_brick');
                 this.addWall(16.0, 1.0, 0.2, 20.0, 7.5, 7.9, 0, 'mat_brick');
@@ -1729,11 +1835,11 @@
                 // --- Gallery Mirror on back wall (reflects Atrium & Avocado) ---
                 this.addMirror(0.0, 2.5, 11.5, Math.PI, 7.0, 3.5);
 
-                // --- Portal to Void (on the North Catwalk at Y = 3.5) ---
-                this.addPortalColumn(0.0, 3.5, -9.5, 'void', 'warp -> core.sub://void');
+                // --- Portal to Void (relocated to main hall on Floor 1, Z = -9.5) ---
+                this.addPortalColumn(0.0, 0.0, -9.5, 'void', 'warp -> core.sub://void');
 
                 this.createGalleryPaintings();
-                this.loadPublicModels(); 
+                this.loadPublicModels();
 
                 // Place Diana NPC in West Wing if glTF fails to load (procedural fallback)
                 this.npcDiana = this.createProceduralHumanoid(0xd81b60, "Diana_M");
@@ -1748,8 +1854,8 @@
 
             createGalleryPaintings() {
                 const paintings = [
-                    {x: -0.01, y: 2.0, z: -11.8, angle: 0, tex: 'painting_art'},
-                    {x: -11.8, y: 2.0, z: 0, angle: Math.PI / 2, tex: 'painting_netscape'}
+                    { x: -0.01, y: 2.0, z: -11.8, angle: 0, tex: 'painting_art' },
+                    { x: -11.8, y: 2.0, z: 0, angle: Math.PI / 2, tex: 'painting_netscape' }
                 ];
                 paintings.forEach(p => {
                     const canvasMat = new THREE.MeshBasicMaterial({ map: texLoader.textures[p.tex] });
@@ -1766,22 +1872,22 @@
                 // Lower Level Platforms (Y = -5.0)
                 this.addPlatform(12.0, 0.4, 12.0, 40.0, -5.0, 30.0, 0, 'mat_concrete');
                 this.addPlatform(6.0, 0.4, 25.0, 40.0, -5.0, 11.5, 0, 'mat_concrete');
-                
+
                 // Main Level Platforms (Y = 0.0)
                 this.addPlatform(20.0, 0.4, 20.0, 0, 0, 0, 0, 'mat_concrete'); // Central Hub
                 this.addPlatform(6.0, 0.4, 40.0, 0, 0, 30.0, 0, 'mat_concrete');   // North Wing
                 this.addPlatform(6.0, 0.4, 40.0, 0, 0, -30.0, 0, 'mat_concrete');  // South Wing
                 this.addPlatform(40.0, 0.4, 6.0, 30.0, 0, 0, 0, 'mat_concrete');   // East Wing
                 this.addPlatform(40.0, 0.4, 6.0, -30.0, 0, 0, 0, 'mat_concrete');  // West Wing
-                
+
                 this.addPlatform(16.0, 0.4, 16.0, 0, 0, 58.0, 0, 'mat_tile');      // North Hub
                 this.addPlatform(16.0, 0.4, 16.0, 0, 0, -58.0, 0, 'mat_tile');     // South Hub (Portal)
                 this.addPlatform(16.0, 0.4, 16.0, 58.0, 0, 0, 0, 'mat_tile');      // East Hub
                 this.addPlatform(16.0, 0.4, 16.0, -58.0, 0, 0, 0, 'mat_tile');     // West Hub
-                
+
                 // Upper Level Platforms (Y = 4.5)
                 this.addPlatform(12.0, 0.4, 12.0, -40.0, 4.5, -30.0, 0, 'mat_tile');
-                
+
                 // West Hub upper ramp connection
                 const upperRampGeo = new THREE.BoxGeometry(6.0, 0.4, 30.0);
                 const upperRampMat = new THREE.MeshLambertMaterial({ map: texLoader.textures['mat_concrete'] });
@@ -1799,7 +1905,7 @@
                 rampMat.userData = { key: 'mat_wood' };
                 const rampN = new THREE.Mesh(rampGeo, rampMat);
                 rampN.position.set(0, 2.0, 18.0);
-                rampN.rotation.x = -Math.PI / 8; 
+                rampN.rotation.x = -Math.PI / 8;
                 this.scene.add(rampN);
                 this.platforms.push(rampN); // Walkable mesh 
 
@@ -1819,13 +1925,13 @@
                 // --- SECRET PLACE: Sky Throne (Y = 22.0, X = 0, Z = 0) ---
                 // Floating sky hub platform in the skybox
                 this.addPlatform(5.0, 0.4, 5.0, 0.0, 22.0, 0.0, 0, 'mat_check');
-                
+
                 // Abstract Throne Chair (Wood and Concrete, no neon)
                 const seatMat = new THREE.MeshLambertMaterial({ map: texLoader.textures['mat_wood'] });
                 seatMat.userData = { key: 'mat_wood' };
                 const baseMat = new THREE.MeshLambertMaterial({ map: texLoader.textures['mat_concrete'] });
                 baseMat.userData = { key: 'mat_concrete' };
-                
+
                 const base = new THREE.Mesh(new THREE.BoxGeometry(1.2, 0.4, 1.2), baseMat);
                 base.position.set(0, 22.4, 0);
                 const back = new THREE.Mesh(new THREE.BoxGeometry(1.2, 1.5, 0.2), seatMat);
@@ -1840,42 +1946,209 @@
                 this.wallMeshes.push(throneSign);
 
                 // Barriers
-                this.addWall(2.0, 14.0, 15.0, 10.0, 7.0, 30.0, 0, 'mat_brick'); 
-                this.addWall(2.0, 6.0, 15.0, -10.0, 3.0, 30.0, 0, 'mat_brick'); 
+                this.addWall(2.0, 14.0, 15.0, 10.0, 7.0, 30.0, 0, 'mat_brick');
+                this.addWall(2.0, 6.0, 15.0, -10.0, 3.0, 30.0, 0, 'mat_brick');
                 this.addWall(15.0, 8.0, 2.0, 30.0, 4.0, 10.0, 0, 'mat_brick');
-                this.addWall(15.0, 4.0, 2.0, 30.0, 2.0, -10.0, 0, 'mat_brick'); 
+                this.addWall(15.0, 4.0, 2.0, 30.0, 2.0, -10.0, 0, 'mat_brick');
 
                 this.addPortalColumn(0, 0, -58.0, 'plaza', 'warp -> core.sub://plaza');
 
                 this.loadPublicModels(); // Loads Milk Truck
 
-                this.player.position.set(0, this.player.height, 58.0); 
+                this.player.position.set(0, this.player.height, 58.0);
                 this.camera.position.copy(this.player.position);
                 this.player.yaw = Math.PI;
                 this.camera.rotation.set(0, this.player.yaw, 0);
             }
 
+            // --- Theme 4: The Backrooms (Endless Liminal Space & Poolrooms) ---
+            buildBackroomsNode() {
+                // --- 1. YELLOW OFFICE SPACE (X = -40 to 10, Z = -40 to 40) ---
+                // Large Floor (Wallpaper on floor for disorienting liminal look)
+                const floorGeo = new THREE.PlaneGeometry(50, 80);
+                const floorMat = new THREE.MeshLambertMaterial({ map: texLoader.textures['mat_wallpaper'] });
+                floorMat.userData = { key: 'mat_wallpaper' };
+                const floor = new THREE.Mesh(floorGeo, floorMat);
+                floor.rotation.x = -Math.PI / 2;
+                floor.position.set(-15.0, 0, 0);
+                this.scene.add(floor);
+                this.wallMeshes.push(floor);
+                this.platforms.push(floor); // Walkable floor
+
+                // Ceiling (Wallpaper on ceiling)
+                const ceilGeo = new THREE.PlaneGeometry(50, 80);
+                const ceilMat = new THREE.MeshBasicMaterial({ map: texLoader.textures['mat_wallpaper'] });
+                ceilMat.userData = { key: 'mat_wallpaper' };
+                const ceil = new THREE.Mesh(ceilGeo, ceilMat);
+                ceil.rotation.x = Math.PI / 2;
+                ceil.position.set(-15.0, 3.0, 0);
+                this.scene.add(ceil);
+                this.wallMeshes.push(ceil);
+
+                // Office Maze partition walls (Yellow Wallpaper)
+                this.addWall(30, 3.0, 0.4, -25, 1.5, -20, 0, 'mat_wallpaper');
+                this.addWall(0.4, 3.0, 40, -10, 1.5, -10, 0, 'mat_wallpaper');
+                this.addWall(25, 3.0, 0.4, -22, 1.5, 15, 0, 'mat_wallpaper');
+                this.addWall(0.4, 3.0, 30, -25, 1.5, 0, 0, 'mat_wallpaper');
+                this.addWall(20, 3.0, 0.4, 0, 1.5, -10, 0, 'mat_wallpaper');
+                this.addWall(0.4, 3.0, 40, 0, 1.5, 20, 0, 'mat_wallpaper');
+                this.addWall(16, 3.0, 0.4, -10, 1.5, 30, 0, 'mat_wallpaper');
+                this.addWall(0.4, 3.0, 20, -32, 1.5, -25, 0, 'mat_wallpaper');
+
+                // Office columns (Yellow Wallpaper)
+                const colGeo = new THREE.BoxGeometry(0.8, 3.0, 0.8);
+                const colMat = new THREE.MeshLambertMaterial({ map: texLoader.textures['mat_wallpaper'] });
+                colMat.userData = { key: 'mat_wallpaper' };
+                const officeCols = [
+                    { x: -30, z: -30 }, { x: -30, z: 30 },
+                    { x: -15, z: -15 }, { x: -15, z: 15 },
+                    { x: -5, z: -25 }, { x: -5, z: 25 }
+                ];
+                officeCols.forEach(c => {
+                    const pillar = new THREE.Mesh(colGeo, colMat);
+                    pillar.position.set(c.x, 1.5, c.z);
+                    this.scene.add(pillar);
+                    this.wallMeshes.push(pillar);
+                    this.colliders.push(new THREE.Box3(
+                        new THREE.Vector3(c.x - 0.45, 0, c.z - 0.45),
+                        new THREE.Vector3(c.x + 0.45, 3.0, c.z + 0.45)
+                    ));
+                });
+
+                // Office Fluorescent Ceiling Lights (rectangular glowing white panels)
+                const lightGeo = new THREE.BoxGeometry(2.0, 0.02, 1.0);
+                const lightMat = new THREE.MeshBasicMaterial({ color: 0xffffe8 });
+                const lightCoords = [
+                    { x: -30, z: -20 }, { x: -30, z: 0 }, { x: -30, z: 20 },
+                    { x: -15, z: -30 }, { x: -15, z: 0 }, { x: -15, z: 30 },
+                    { x: -5, z: -20 }, { x: -5, z: 0 }, { x: -5, z: 20 }
+                ];
+                lightCoords.forEach(c => {
+                    const lightMesh = new THREE.Mesh(lightGeo, lightMat);
+                    lightMesh.position.set(c.x, 2.98, c.z);
+                    this.scene.add(lightMesh);
+                    this.wallMeshes.push(lightMesh);
+                });
+
+                // --- 2. THE LIMINAL POOLROOMS (X = 10 to 45, Z = -40 to 40) ---
+                // Lower pool floor (White Tiles)
+                const poolFloor = this.addPlatform(35.0, 0.4, 80.0, 27.5, -1.5, 0.0, 0, 'mat_tile');
+
+                // Pool Ceiling (White Tiles)
+                const poolCeilGeo = new THREE.PlaneGeometry(35, 80);
+                const poolCeilMat = new THREE.MeshBasicMaterial({ map: texLoader.textures['mat_tile'] });
+                poolCeilMat.userData = { key: 'mat_tile' };
+                const poolCeil = new THREE.Mesh(poolCeilGeo, poolCeilMat);
+                poolCeil.rotation.x = Math.PI / 2;
+                poolCeil.position.set(27.5, 3.5, 0.0);
+                this.scene.add(poolCeil);
+                this.wallMeshes.push(poolCeil);
+
+                // Walkable raised ledges (White Tiles, Y = 0.0)
+                this.addPlatform(6.0, 0.4, 80.0, 13.0, 0.0, 0.0, 0, 'mat_tile');       // Left ledge
+                this.addPlatform(35.0, 0.4, 6.0, 27.5, 0.0, -37.0, 0, 'mat_tile');     // Back ledge
+                this.addPlatform(35.0, 0.4, 6.0, 27.5, 0.0, 37.0, 0, 'mat_tile');      // Front ledge
+                this.addPlatform(6.0, 0.4, 20.0, 27.5, 0.0, 0.0, 0, 'mat_tile');       // Central island platform
+
+                // Water mesh (Translucent cyan plane at Y = -0.5)
+                const waterGeo = new THREE.PlaneGeometry(35, 80);
+                const waterMat = new THREE.MeshStandardMaterial({
+                    color: 0x00e5ff,
+                    roughness: 0.15,
+                    metalness: 0.1,
+                    transparent: true,
+                    opacity: 0.65
+                });
+                const waterMesh = new THREE.Mesh(waterGeo, waterMat);
+                waterMesh.rotation.x = -Math.PI / 2;
+                waterMesh.position.set(27.5, -0.5, 0.0);
+                this.scene.add(waterMesh);
+                this.wallMeshes.push(waterMesh);
+
+                // Tile Columns rising from water
+                const poolColGeo = new THREE.BoxGeometry(1.6, 5.0, 1.6);
+                const poolColMat = new THREE.MeshLambertMaterial({ map: texLoader.textures['mat_tile'] });
+                poolColMat.userData = { key: 'mat_tile' };
+                const poolCols = [
+                    { x: 20, z: -20 }, { x: 20, z: 0 }, { x: 20, z: 20 },
+                    { x: 35, z: -20 }, { x: 35, z: 0 }, { x: 35, z: 20 }
+                ];
+                poolCols.forEach(c => {
+                    const pillar = new THREE.Mesh(poolColGeo, poolColMat);
+                    pillar.position.set(c.x, 1.0, c.z);
+                    this.scene.add(pillar);
+                    this.wallMeshes.push(pillar);
+                    this.colliders.push(new THREE.Box3(
+                        new THREE.Vector3(c.x - 0.8, -1.5, c.z - 0.8),
+                        new THREE.Vector3(c.x + 0.8, 3.5, c.z + 0.8)
+                    ));
+                });
+
+                // Glowing underwater lights (cyan spheres)
+                const aquaLightGeo = new THREE.SphereGeometry(0.4, 8, 8);
+                const aquaLightMat = new THREE.MeshBasicMaterial({ color: 0x00ffff });
+                const aquaCoords = [
+                    { x: 27.5, z: -25 }, { x: 27.5, z: -10 }, { x: 27.5, z: 10 }, { x: 27.5, z: 25 }
+                ];
+                aquaCoords.forEach(c => {
+                    const aquaLight = new THREE.Mesh(aquaLightGeo, aquaLightMat);
+                    aquaLight.position.set(c.x, -1.3, c.z);
+                    this.scene.add(aquaLight);
+                    this.wallMeshes.push(aquaLight);
+                });
+
+                // --- 3. BOUNDARIES & PORTALS ---
+                // Outer boundary walls (Wallpaper pattern for Office, Tile pattern for Poolrooms)
+                this.addWall(50, 3.0, 0.4, -15, 1.5, -40, 0, 'mat_wallpaper'); // Office Back
+                this.addWall(50, 3.0, 0.4, -15, 1.5, 40, 0, 'mat_wallpaper');  // Office Front
+                this.addWall(35, 5.0, 0.4, 27.5, 1.0, -40, 0, 'mat_tile');      // Pool Back
+                this.addWall(35, 5.0, 0.4, 27.5, 1.0, 40, 0, 'mat_tile');       // Pool Front
+
+                this.addWall(0.4, 3.0, 80, -40, 1.5, 0, 0, 'mat_wallpaper');   // Far Left Wall
+                this.addWall(0.4, 5.0, 80, 45, 1.0, 0, 0, 'mat_tile');         // Far Right Pool Wall
+
+                // Connecting walls between Office & Poolrooms at X = 10 (with double doorways)
+                this.addWall(0.4, 3.0, 24, 10, 1.5, -28, 0, 'mat_wallpaper');
+                this.addWall(0.4, 3.0, 24, 10, 1.5, 28, 0, 'mat_wallpaper');
+                this.addWall(0.4, 3.0, 16, 10, 1.5, 0, 0, 'mat_wallpaper');
+
+                // Portal column back to Plaza (centered on the central island)
+                this.addPortalColumn(27.5, 0.0, 0.0, 'plaza', 'warp -> core.sub://plaza');
+
+                // Eerie mirror at the end of an office corridor
+                this.addMirror(-10.0, 1.5, 17.5, 0, 5.0, 2.5);
+
+                // Trigger 3D models loading
+                this.loadPublicModels();
+
+                // Set player start position deep inside the yellow maze (safe from column/wall intersections)
+                this.player.position.set(-35.0, this.player.height, -35.0);
+                this.camera.position.copy(this.player.position);
+                this.player.yaw = 0.0;
+                this.camera.rotation.set(0, this.player.yaw, 0);
+            }
+
             createProceduralBird(colorHex) {
                 const group = new THREE.Group();
-                const bodyMat = new THREE.MeshLambertMaterial({ color: colorHex, flatShading: true });
-                
+                const bodyMat = new THREE.MeshStandardMaterial({ color: colorHex, flatShading: true, roughness: 0.65 });
+
                 // Body
                 const body = new THREE.Mesh(new THREE.ConeGeometry(0.25, 0.8, 5), bodyMat);
                 body.rotation.x = Math.PI / 2;
                 group.add(body);
-                
+
                 // Wings
                 const wingGeo = new THREE.BoxGeometry(0.7, 0.04, 0.35);
                 const leftWing = new THREE.Mesh(wingGeo, bodyMat);
                 leftWing.position.set(-0.4, 0, 0);
                 leftWing.name = "leftWing";
                 group.add(leftWing);
-                
+
                 const rightWing = new THREE.Mesh(wingGeo, bodyMat);
                 rightWing.position.set(0.4, 0, 0);
                 rightWing.name = "rightWing";
                 group.add(rightWing);
-                
+
                 // Head
                 const head = new THREE.Mesh(new THREE.SphereGeometry(0.14, 6, 6), bodyMat);
                 head.position.set(0, 0.18, 0.5);
@@ -1887,25 +2160,25 @@
 
             createProceduralRobot() {
                 const group = new THREE.Group();
-                const metalMat = new THREE.MeshLambertMaterial({ color: 0x78909c, roughness: 0.3, metalness: 0.7 });
+                const metalMat = new THREE.MeshStandardMaterial({ color: 0x78909c, roughness: 0.3, metalness: 0.7 });
                 const screenMat = new THREE.MeshBasicMaterial({ color: 0x00ff66 });
                 const eyeMat = new THREE.MeshBasicMaterial({ color: 0xffea00 });
-                
+
                 // Torso
                 const torso = new THREE.Mesh(new THREE.BoxGeometry(1.2, 1.8, 0.85), metalMat);
                 torso.position.y = 0.9;
                 group.add(torso);
-                
+
                 // Screen on chest
                 const screen = new THREE.Mesh(new THREE.PlaneGeometry(0.8, 0.6), screenMat);
                 screen.position.set(0, 1.0, 0.435);
                 group.add(screen);
-                
+
                 // Head
                 const head = new THREE.Mesh(new THREE.BoxGeometry(0.75, 0.75, 0.75), metalMat);
                 head.position.y = 2.2;
                 group.add(head);
-                
+
                 // Eyes
                 const eyeL = new THREE.Mesh(new THREE.SphereGeometry(0.11, 8, 8), eyeMat);
                 eyeL.position.set(-0.19, 2.3, 0.39);
@@ -1913,22 +2186,22 @@
                 eyeR.position.x = 0.19;
                 group.add(eyeL);
                 group.add(eyeR);
-                
+
                 // Antenna
                 const antStem = new THREE.Mesh(new THREE.CylinderGeometry(0.02, 0.02, 0.45), metalMat);
                 antStem.position.set(0, 2.75, 0);
                 group.add(antStem);
-                
+
                 const antBulb = new THREE.Mesh(new THREE.SphereGeometry(0.09, 6, 6), new THREE.MeshBasicMaterial({ color: 0xff1744 }));
                 antBulb.position.set(0, 3.0, 0);
                 group.add(antBulb);
-                
+
                 // Arms
                 const armL = new THREE.Mesh(new THREE.CylinderGeometry(0.14, 0.14, 1.4), metalMat);
                 armL.position.set(-0.85, 0.9, 0);
                 armL.name = "leftArm";
                 group.add(armL);
-                
+
                 const armR = armL.clone();
                 armR.position.x = 0.85;
                 armR.name = "rightArm";
@@ -1944,11 +2217,11 @@
                 const group = new THREE.Group();
                 const clothingMat = new THREE.MeshLambertMaterial({ color: colorHex });
                 const fleshMat = new THREE.MeshLambertMaterial({ color: 0xffcca3 });
-                
+
                 const torso = new THREE.Mesh(new THREE.BoxGeometry(0.5, 0.9, 0.3), clothingMat);
                 torso.position.y = 0.85;
                 group.add(torso);
-                
+
                 const head = new THREE.Mesh(new THREE.SphereGeometry(0.2, 8, 8), fleshMat);
                 head.position.y = 1.45;
                 group.add(head);
@@ -1956,8 +2229,8 @@
                 const textCanvas = document.createElement('canvas');
                 textCanvas.width = 128; textCanvas.height = 32;
                 const textCtx = textCanvas.getContext('2d');
-                textCtx.fillStyle = 'rgba(0,0,0,0.75)'; textCtx.fillRect(0,0,128,32);
-                textCtx.strokeStyle = '#ffffff'; textCtx.strokeRect(0,0,128,32);
+                textCtx.fillStyle = 'rgba(0,0,0,0.75)'; textCtx.fillRect(0, 0, 128, 32);
+                textCtx.strokeStyle = '#ffffff'; textCtx.strokeRect(0, 0, 128, 32);
                 textCtx.font = '13px Courier New'; textCtx.fillStyle = '#ffffff';
                 textCtx.fillText(nameLabel, 24, 20);
                 const textTex = new THREE.CanvasTexture(textCanvas);
@@ -1983,7 +2256,7 @@
                 if (this.currentRoomKey === 'plaza' || this.currentRoomKey === 'gallery') {
                     loader.load(
                         'https://raw.githubusercontent.com/KhronosGroup/glTF-Sample-Models/master/2.0/BrainStem/glTF-Binary/BrainStem.glb',
-                        function(gltf) {
+                        function (gltf) {
                             const model = gltf.scene;
                             model.scale.set(0.9, 0.9, 0.9);
                             if (self.currentRoomKey === 'plaza') {
@@ -1992,11 +2265,11 @@
                                 model.position.set(-20, 0, 0); // Gallery West Wing
                             }
                             model.rotation.y = Math.PI / 4;
-                            
+
                             const textCanvas = document.createElement('canvas');
                             textCanvas.width = 128; textCanvas.height = 32;
                             const textCtx = textCanvas.getContext('2d');
-                            textCtx.fillStyle = 'rgba(0,0,0,0.75)'; textCtx.fillRect(0,0,128,32);
+                            textCtx.fillStyle = 'rgba(0,0,0,0.75)'; textCtx.fillRect(0, 0, 128, 32);
                             textCtx.font = '14px Courier New'; textCtx.fillStyle = '#ffffff';
                             textCtx.fillText("Diana_M", 24, 20);
                             const textTex = new THREE.CanvasTexture(textCanvas);
@@ -2008,14 +2281,14 @@
 
                             self.scene.add(model);
                             self.gltfModels.push(model);
-                            
+
                             if (self.npcDiana) {
                                 self.scene.remove(self.npcDiana);
                                 self.npcDiana = null;
                             }
                         },
                         undefined,
-                        function(err) {
+                        function (err) {
                             console.warn("CORS/Offline loading Diana, keeping procedural fallback.");
                             if (self.currentRoomKey === 'plaza') {
                                 self.npcDiana = self.createProceduralHumanoid(0xd81b60, "Diana_M");
@@ -2029,14 +2302,14 @@
                 // Load Player Avatar ("Me") - CesiumMan in all rooms
                 loader.load(
                     'https://raw.githubusercontent.com/KhronosGroup/glTF-Sample-Models/master/2.0/CesiumMan/glTF-Binary/CesiumMan.glb',
-                    function(gltf) {
+                    function (gltf) {
                         const model = gltf.scene;
                         model.scale.set(1.2, 1.2, 1.2);
-                        
+
                         const textCanvas = document.createElement('canvas');
                         textCanvas.width = 128; textCanvas.height = 32;
                         const textCtx = textCanvas.getContext('2d');
-                        textCtx.fillStyle = 'rgba(0,0,80,0.85)'; textCtx.fillRect(0,0,128,32);
+                        textCtx.fillStyle = 'rgba(0,0,80,0.85)'; textCtx.fillRect(0, 0, 128, 32);
                         textCtx.font = '14px Courier New'; textCtx.fillStyle = '#ffffff';
                         textCtx.fillText("Me (Player)", 20, 20);
                         const textTex = new THREE.CanvasTexture(textCanvas);
@@ -2047,12 +2320,18 @@
                         model.add(label);
 
                         self.playerAvatar = model;
+                        self.playerAvatar.traverse(child => {
+                            if (child.isMesh) child.layers.set(1);
+                        });
                         self.scene.add(self.playerAvatar);
                     },
                     undefined,
-                    function(err) {
+                    function (err) {
                         console.warn("CORS/Offline loading Player avatar, creating procedural humanoid.");
                         self.playerAvatar = self.createProceduralHumanoid(0x000080, "Me (Player)");
+                        self.playerAvatar.traverse(child => {
+                            if (child.isMesh) child.layers.set(1);
+                        });
                         self.scene.add(self.playerAvatar);
                     }
                 );
@@ -2073,7 +2352,7 @@
                             self.gltfModels.push(model);
                         },
                         undefined,
-                        function(err) {
+                        function (err) {
                             console.warn("CORS loading Duck, spawning procedural bird.");
                             const fallback = self.createProceduralBird(0xff80ab);
                             if (self.currentRoomKey === 'plaza') {
@@ -2094,15 +2373,15 @@
                         function (gltf) {
                             const model = gltf.scene;
                             model.scale.set(18.0, 18.0, 18.0);
-                            model.position.set(0, 0.7, 0); 
+                            model.position.set(0, 0.7, 0);
                             model.userData = { isRotating: true, speed: 0.25 };
                             self.scene.add(model);
                             self.gltfModels.push(model);
                         },
                         undefined,
-                        function(err) {
+                        function (err) {
                             console.warn("CORS loading Avocado, spawning green bird statue.");
-                            const fallback = self.createProceduralBird(0x4caf50); 
+                            const fallback = self.createProceduralBird(0x4caf50);
                             fallback.scale.set(3, 3, 3);
                             fallback.position.set(0, 1.2, 0);
                             fallback.userData = { isRotating: true, speed: 0.3 };
@@ -2112,10 +2391,11 @@
                     );
                 }
 
-                // Load BoomBox and Lantern models in both Plaza and Gallery rooms
-                if (this.currentRoomKey === 'gallery' || this.currentRoomKey === 'plaza') {
+                // Load BoomBox and Lantern models in Plaza, Gallery, and Backrooms
+                if (this.currentRoomKey === 'gallery' || this.currentRoomKey === 'plaza' || this.currentRoomKey === 'backrooms') {
                     const isPlaza = (this.currentRoomKey === 'plaza');
-                    
+                    const isBackrooms = (this.currentRoomKey === 'backrooms');
+
                     // 1. BoomBox Model
                     loader.load(
                         'https://raw.githubusercontent.com/KhronosGroup/glTF-Sample-Models/master/2.0/BoomBox/glTF-Binary/BoomBox.glb',
@@ -2124,6 +2404,9 @@
                             if (isPlaza) {
                                 model.scale.set(45.0, 45.0, 45.0);
                                 model.position.set(-2.0, 0.95, -12.0); // Server room desk
+                            } else if (isBackrooms) {
+                                model.scale.set(50.0, 50.0, 50.0);
+                                model.position.set(0.0, 0.5, 0.0); // Central intersection in backrooms
                             } else {
                                 model.scale.set(65.0, 65.0, 65.0);
                                 model.position.set(-20.0, 4.2, 0.0); // Floor 2 desk
@@ -2133,12 +2416,14 @@
                             self.gltfModels.push(model);
                         },
                         undefined,
-                        function(err) {
+                        function (err) {
                             console.warn("CORS loading BoomBox, spawning robot fallback.");
                             const robot = self.createProceduralRobot();
                             robot.scale.set(0.5, 0.5, 0.5);
                             if (isPlaza) {
                                 robot.position.set(-2.0, 0.95, -12.0);
+                            } else if (isBackrooms) {
+                                robot.position.set(0.0, 0.5, 0.0);
                             } else {
                                 robot.position.set(-20.0, 4.2, 0.0);
                             }
@@ -2155,6 +2440,9 @@
                             if (isPlaza) {
                                 model.scale.set(0.14, 0.14, 0.14);
                                 model.position.set(-18.0, 0.8, 11.0); // Library desk
+                            } else if (isBackrooms) {
+                                model.scale.set(0.16, 0.16, 0.16);
+                                model.position.set(10.0, 0.6, -10.0); // Corner display
                             } else {
                                 model.scale.set(0.18, 0.18, 0.18);
                                 model.position.set(20.0, 4.15, 0.0); // Floor 2 pedestal
@@ -2164,11 +2452,13 @@
                             self.gltfModels.push(model);
                         },
                         undefined,
-                        function(err) {
+                        function (err) {
                             console.warn("CORS loading Lantern, spawning bird fallback.");
                             const bird = self.createProceduralBird(0xffeb3b);
                             if (isPlaza) {
                                 bird.position.set(-18.0, 0.8, 11.0);
+                            } else if (isBackrooms) {
+                                bird.position.set(10.0, 0.6, -10.0);
                             } else {
                                 bird.position.set(20.0, 4.15, 0.0);
                             }
@@ -2182,16 +2472,16 @@
                 if (this.currentRoomKey === 'void') {
                     loader.load(
                         'https://raw.githubusercontent.com/KhronosGroup/glTF-Sample-Models/master/2.0/CesiumMilkTruck/glTF-Binary/CesiumMilkTruck.glb',
-                        function(gltf) {
+                        function (gltf) {
                             const model = gltf.scene;
-                            model.scale.set(3.5, 3.5, 3.5); 
-                            model.position.set(0, 2.5, 0); 
+                            model.scale.set(3.5, 3.5, 3.5);
+                            model.position.set(0, 2.5, 0);
                             model.userData = { isRotating: true, speed: 0.15 };
                             self.scene.add(model);
                             self.gltfModels.push(model);
                         },
                         undefined,
-                        function(err) {
+                        function (err) {
                             console.warn("CORS loading Milk Truck, spawning giant procedural Robot.");
                             const fallbackRobot = self.createProceduralRobot();
                             self.scene.add(fallbackRobot);
@@ -2204,16 +2494,19 @@
             spawnAllProceduralFallbacks() {
                 const isPlaza = (this.currentRoomKey === 'plaza');
                 const isGallery = (this.currentRoomKey === 'gallery');
-                
+
                 // 1. Diana_M Fallback
                 if (isPlaza) {
                     this.npcDiana = this.createProceduralHumanoid(0xd81b60, "Diana_M");
                     this.npcDiana.position.set(-15, 0, -5);
                     this.scene.add(this.npcDiana);
                 }
-                
+
                 // 2. Player Avatar Fallback
                 this.playerAvatar = this.createProceduralHumanoid(0x000080, "Me (Player)");
+                this.playerAvatar.traverse(child => {
+                    if (child.isMesh) child.layers.set(1);
+                });
                 this.scene.add(this.playerAvatar);
 
                 // 3. Flying Duck Fallback
@@ -2228,7 +2521,7 @@
 
                 // 4. Avocado Fallback (Gallery only)
                 if (isGallery) {
-                    const avocadoFallback = this.createProceduralBird(0x4caf50); 
+                    const avocadoFallback = this.createProceduralBird(0x4caf50);
                     avocadoFallback.scale.set(3, 3, 3);
                     avocadoFallback.position.set(0, 1.2, 0);
                     avocadoFallback.userData = { isRotating: true, speed: 0.3 };
@@ -2237,12 +2530,14 @@
                 }
 
                 // 5. BoomBox & Lantern Fallback
-                if (isPlaza || isGallery) {
+                if (isPlaza || isGallery || isBackrooms) {
                     // BoomBox Fallback (procedural robot)
                     const robot = this.createProceduralRobot();
                     robot.scale.set(0.5, 0.5, 0.5);
                     if (isPlaza) {
                         robot.position.set(-2.0, 0.95, -12.0); // Server room desk
+                    } else if (isBackrooms) {
+                        robot.position.set(0.0, 0.5, 0.0);
                     } else {
                         robot.position.set(-20.0, 4.2, 0.0); // Gallery Floor 2 desk
                     }
@@ -2253,6 +2548,8 @@
                     const bird = this.createProceduralBird(0xffeb3b);
                     if (isPlaza) {
                         bird.position.set(-18.0, 0.8, 11.0); // Library desk
+                    } else if (isBackrooms) {
+                        bird.position.set(10.0, 0.6, -10.0);
                     } else {
                         bird.position.set(20.0, 4.15, 0.0); // Gallery Floor 2 pedestal
                     }
@@ -2289,8 +2586,8 @@
                 const textCanvas = document.createElement('canvas');
                 textCanvas.width = 128; textCanvas.height = 32;
                 const textCtx = textCanvas.getContext('2d');
-                textCtx.fillStyle = 'rgba(0,0,0,0.75)'; textCtx.fillRect(0,0,128,32);
-                textCtx.strokeStyle = '#ffffff'; textCtx.strokeRect(0,0,128,32);
+                textCtx.fillStyle = 'rgba(0,0,0,0.75)'; textCtx.fillRect(0, 0, 128, 32);
+                textCtx.strokeStyle = '#ffffff'; textCtx.strokeRect(0, 0, 128, 32);
                 textCtx.font = '14px Courier New'; textCtx.fillStyle = '#ffffff';
                 textCtx.fillText(label, 24, 20);
 
@@ -2317,7 +2614,7 @@
                     this.player.yaw -= e.movementX * 0.0022;
                     this.player.pitch -= e.movementY * 0.0022;
                     this.player.pitch = Math.max(-Math.PI / 2.2, Math.min(Math.PI / 2.2, this.player.pitch));
-                    
+
                     this.camera.rotation.order = 'YXZ';
                     this.camera.rotation.y = this.player.yaw;
                     this.camera.rotation.x = this.player.pitch;
@@ -2327,7 +2624,7 @@
             setupKeyboard() {
                 window.addEventListener('keydown', e => {
                     this.keys[e.key.toLowerCase()] = true;
-                    if(e.key === ' ' || e.key.startsWith('Arrow')) e.preventDefault();
+                    if (e.key === ' ' || e.key.startsWith('Arrow')) e.preventDefault();
                 });
                 window.addEventListener('keyup', e => {
                     this.keys[e.key.toLowerCase()] = false;
@@ -2349,7 +2646,7 @@
                     new THREE.Vector3(nextPos.x - this.player.radius, nextPos.y - this.player.height + 0.1, nextPos.z - this.player.radius),
                     new THREE.Vector3(nextPos.x + this.player.radius, nextPos.y + 0.3, nextPos.z + this.player.radius)
                 );
-                
+
                 for (let box of this.colliders) {
                     if (playerBox.intersectsBox(box)) {
                         return true;
@@ -2397,7 +2694,7 @@
                 const ctx = this.waterCanvas.getContext('2d');
                 ctx.fillStyle = '#00838f';
                 ctx.fillRect(0, 0, 256, 256);
-                
+
                 // Draw overlapping sine wave ripples to simulate water flows
                 ctx.strokeStyle = 'rgba(224, 247, 250, 0.45)';
                 ctx.lineWidth = 3;
@@ -2432,58 +2729,78 @@
             }
 
             renderMinimap() {
-                this.minimapCtx.fillStyle = '#000000';
-                this.minimapCtx.fillRect(0,0,120,120);
+                this.minimapCtx.fillStyle = '#0f0f18'; // Sleek dark radar background
+                this.minimapCtx.fillRect(0, 0, 120, 120);
 
-                let scaleX = 120 / 120;
-                let scaleZ = 120 / 120;
+                // Set dynamic radar scale and offset based on map size
+                let scale = 120 / 60; // default range -30 to 30
+                let shift = 60;
 
-                this.minimapCtx.fillStyle = '#303030';
-                if (this.currentRoomKey === 'plaza') {
-                    this.minimapCtx.fillRect((-24 + 60) * scaleX, (-15 + 60) * scaleZ, 24 * scaleX, 30 * scaleZ);
-                    this.minimapCtx.fillStyle = '#1b5e20';
-                    this.minimapCtx.fillRect((0 + 60) * scaleX, (-15 + 60) * scaleZ, 30 * scaleX, 30 * scaleZ);
+                if (this.currentRoomKey === 'void') {
+                    scale = 120 / 160; // larger scale for the vast void
+                    shift = 80;
+                } else if (this.currentRoomKey === 'backrooms') {
+                    scale = 120 / 100; // backrooms is 85x80
+                    shift = 50;
                 } else if (this.currentRoomKey === 'gallery') {
-                    this.minimapCtx.strokeStyle = '#ffffff';
-                    this.minimapCtx.beginPath();
-                    this.minimapCtx.arc(60, 60, 15, 0, Math.PI*2);
-                    this.minimapCtx.stroke();
-                } else if (this.currentRoomKey === 'void') {
-                    this.minimapCtx.fillStyle = '#555';
-                    this.platforms.forEach(box => {
-                        let w = (box.max.x - box.min.x) * scaleX;
-                        let d = (box.max.z - box.min.z) * scaleZ;
-                        this.minimapCtx.fillRect((box.min.x + 60)*scaleX, (box.min.z + 60)*scaleZ, w, d);
-                    });
+                    scale = 120 / 64; // gallery is 48x48
+                    shift = 32;
+                } else if (this.currentRoomKey === 'plaza') {
+                    scale = 120 / 60; // plaza is 48x48
+                    shift = 30;
                 }
 
-                let playerMapX = (this.player.position.x + 60) * scaleX;
-                let playerMapZ = (this.player.position.z + 60) * scaleZ;
+                // 1. Draw all Walkable Platforms
+                this.minimapCtx.fillStyle = '#222d42'; // Dark slate blue for floors
+                this.platforms.forEach(platform => {
+                    const box = new THREE.Box3().setFromObject(platform);
+                    const minX = (box.min.x + shift) * scale;
+                    const minZ = (box.min.z + shift) * scale;
+                    const w = (box.max.x - box.min.x) * scale;
+                    const d = (box.max.z - box.min.z) * scale;
+                    this.minimapCtx.fillRect(minX, minZ, w, d);
+                });
 
-                this.minimapCtx.fillStyle = '#3a70ff';
+                // 2. Draw all Colliders (Walls, Columns, Obstacles)
+                this.minimapCtx.fillStyle = '#4c2e2e'; // Dark brick red for solid blockades
+                this.colliders.forEach(box => {
+                    const minX = (box.min.x + shift) * scale;
+                    const minZ = (box.min.z + shift) * scale;
+                    const w = (box.max.x - box.min.x) * scale;
+                    const d = (box.max.z - box.min.z) * scale;
+                    this.minimapCtx.fillRect(minX, minZ, w, d);
+                });
+
+                // 3. Draw player position dot
+                const playerMapX = (this.player.position.x + shift) * scale;
+                const playerMapZ = (this.player.position.z + shift) * scale;
+
+                this.minimapCtx.fillStyle = '#00ff66'; // Vibrant green for player dot
                 this.minimapCtx.beginPath();
                 this.minimapCtx.arc(playerMapX, playerMapZ, 3.5, 0, Math.PI * 2);
                 this.minimapCtx.fill();
 
+                // Draw player viewing direction vector
                 this.minimapCtx.strokeStyle = '#ff3385';
+                this.minimapCtx.lineWidth = 2;
                 this.minimapCtx.beginPath();
                 this.minimapCtx.moveTo(playerMapX, playerMapZ);
                 this.minimapCtx.lineTo(
-                    playerMapX + Math.cos(this.player.yaw - Math.PI / 2) * 10,
-                    playerMapZ + Math.sin(this.player.yaw - Math.PI / 2) * 10
+                    playerMapX + Math.cos(this.player.yaw - Math.PI / 2) * 12,
+                    playerMapZ + Math.sin(this.player.yaw - Math.PI / 2) * 12
                 );
                 this.minimapCtx.stroke();
             }
 
             animate() {
                 requestAnimationFrame(this.animate);
-                
+
                 const delta = this.clock.getDelta();
                 const elapsed = this.clock.getElapsedTime();
-                
+
                 let forward = 0;
                 let strafe = 0;
-                
+
                 if (this.keys['w'] || this.keys['arrowup']) forward = 1;
                 if (this.keys['s'] || this.keys['arrowdown']) forward = -1;
                 if (this.keys['a'] || this.keys['arrowleft']) strafe = -1;
@@ -2533,7 +2850,7 @@
                         }
                         if (this.player.position.y < -35.0) {
                             sfx.playTeleport();
-                            this.player.position.set(0, this.player.height, 58.0); 
+                            this.player.position.set(0, this.player.height, 58.0);
                             this.player.velocity.set(0, 0, 0);
                             addChatMessage('System', 'RE-SYNCING CLIENT STATE FROM PORTAL ABYSS...', true);
                         }
@@ -2555,8 +2872,8 @@
                 // Sync Player Avatar position & yaw (for mirror reflections)
                 if (this.playerAvatar) {
                     this.playerAvatar.position.copy(this.player.position);
-                    this.playerAvatar.position.y -= this.player.height; 
-                    this.playerAvatar.rotation.y = this.player.yaw + Math.PI; 
+                    this.playerAvatar.position.y -= this.player.height;
+                    this.playerAvatar.rotation.y = this.player.yaw + Math.PI;
                 }
 
                 // Update active fountain particles & water animations
@@ -2580,12 +2897,12 @@
                     // Reflected coordinates calculation using vector reflection math
                     const nx = Math.sin(mirror.rotY);
                     const nz = Math.cos(mirror.rotY);
-                    
+
                     const vx = this.camera.position.x - mirror.x;
                     const vz = this.camera.position.z - mirror.z;
-                    
+
                     const distance = vx * nx + vz * nz;
-                    
+
                     this.mirrorCamera.position.set(
                         this.camera.position.x - 2 * distance * nx,
                         this.camera.position.y,
@@ -2594,30 +2911,32 @@
 
                     let dir = new THREE.Vector3();
                     this.camera.getWorldDirection(dir);
-                    
+
                     const dot = dir.x * nx + dir.z * nz;
                     const rx = dir.x - 2 * dot * nx;
                     const rz = dir.z - 2 * dot * nz;
-                    const rDir = new THREE.Vector3(rx, dir.y, rz).normalize();
 
-                    const target = this.mirrorCamera.position.clone().add(rDir);
+                    // Look target for mirror camera
+                    const target = new THREE.Vector3(
+                        this.mirrorCamera.position.x + rx,
+                        this.mirrorCamera.position.y + dir.y,
+                        this.mirrorCamera.position.z + rz
+                    );
                     this.mirrorCamera.lookAt(target);
 
-                    // Dynamic FOV calculations to ensure realistic mirror scaling
-                    const distToPlane = Math.abs(distance);
-                    const fov = 2 * Math.atan((mirror.width / 2) / Math.max(0.5, distToPlane)) * (180 / Math.PI);
-                    this.mirrorCamera.fov = Math.max(10, Math.min(130, fov)); // Clamp FOV to safe range
-                    
-                    this.mirrorCamera.near = Math.max(0.05, distToPlane + 0.05);
+                    // Adjust near plane dynamically to clip out back walls behind the mirror plane
+                    this.mirrorCamera.near = Math.max(0.1, distance - 0.05);
+                    this.mirrorCamera.fov = this.camera.fov;
+                    this.mirrorCamera.aspect = 1.0;
                     this.mirrorCamera.updateProjectionMatrix();
 
-                    // Render reflected view
+                    // Render mirror texture
                     if (this.playerAvatar) this.playerAvatar.visible = true;
-                    mirror.mesh.visible = false; 
+                    mirror.mesh.visible = false;
 
                     this.renderer.setRenderTarget(mirror.renderTarget);
                     this.renderer.render(this.scene, this.mirrorCamera);
-                    this.renderer.setRenderTarget(null); 
+                    this.renderer.setRenderTarget(null);
                     mirror.mesh.visible = true;
                 });
 
@@ -2633,7 +2952,7 @@
                         if (portal.userData.target === 'sky_throne') {
                             sfx.playTeleport();
                             this.player.position.set(0, 22.0 + this.player.height, 0);
-                            this.player.velocity.set(0,0,0);
+                            this.player.velocity.set(0, 0, 0);
                             addChatMessage('System', 'ENTERED SKY CHAMBER: THE CORE THRONE.', true);
                         } else {
                             showPortalAlert(portal.userData.target);
@@ -2654,7 +2973,7 @@
                         s.rotation.x = elapsed * 0.25;
                     }
                 });
-                
+
                 this.portalColumns.forEach(p => {
                     p.rotation.y = elapsed * 0.15;
                 });
@@ -2662,7 +2981,7 @@
                 if (this.npcDiana) {
                     this.npcDiana.position.y = Math.sin(elapsed * 2.0) * 0.08;
                 }
-                
+
                 // Animate Restless Egg rolling
                 if (this.restlessEgg) {
                     this.restlessEgg.position.z += this.ezequielDir * 1.5 * delta;
@@ -2686,7 +3005,7 @@
                         model.position.z = Math.sin(elapsed * 0.4) * 6;
                         model.rotation.y = -elapsed * 0.4;
                     }
-                    
+
                     if (model.userData && model.userData.isProceduralBird) {
                         const leftWing = model.getObjectByName("leftWing");
                         const rightWing = model.getObjectByName("rightWing");
@@ -2720,7 +3039,7 @@
         document.getElementById('startBtn').addEventListener('click', () => {
             document.getElementById('startOverlay').style.display = 'none';
             sfx.init();
-            
+
             game = new SpatialEngine();
             window.gameInstance = game;
         });
@@ -2744,13 +3063,13 @@
         function addChatMessage(sender, text, isSystem = false) {
             let li = document.createElement('li');
             li.className = 'chat-msg';
-            
+
             let timeStr = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' });
             let timeSpan = document.createElement('span');
             timeSpan.className = 'time';
             timeSpan.textContent = `[${timeStr}] `;
             li.appendChild(timeSpan);
-            
+
             if (isSystem) {
                 let sysSpan = document.createElement('span');
                 sysSpan.className = 'system';
@@ -2761,11 +3080,11 @@
                 senderSpan.className = 'sender';
                 senderSpan.textContent = `${sender}: `;
                 li.appendChild(senderSpan);
-                
+
                 let textNode = document.createTextNode(text);
                 li.appendChild(textNode);
             }
-            
+
             chatLog.appendChild(li);
             chatLog.scrollTop = chatLog.scrollHeight;
         }
@@ -2775,7 +3094,7 @@
             if (msg) {
                 addChatMessage('You', msg);
                 chatInput.value = '';
-                
+
                 setTimeout(() => {
                     if (!game) return;
                     const room = game.currentRoomKey;
@@ -2800,6 +3119,13 @@
                             "The spiral staircase on the East Hub climbs to the Sky Throne portal at Y = 10.0.",
                             "If you fall, the system re-syncs your avatar location automatically.",
                             "I see a giant Cesium Milk Truck floating in the void space."
+                        ],
+                        backrooms: [
+                            "The yellow wallpaper feels so nostalgic yet deeply unsettling.",
+                            "Do you hear the fluorescent lights humming?",
+                            "I rounded the corner and saw my own reflection in a mirror.",
+                            "This carpet feels slightly damp under my step.",
+                            "There's a portal column back to the plaza hidden in the corner."
                         ]
                     };
                     const pool = replies[room] || replies['plaza'];
@@ -2815,7 +3141,7 @@
         setInterval(() => {
             if (!game) return;
             const room = game.currentRoomKey;
-            
+
             const dialogs = {
                 plaza: [
                     { sender: "Diana_M", text: "I'm looking at the reflection in the garden mirror. The wooden frame matches the library desk perfectly." },
@@ -2836,12 +3162,19 @@
                     { sender: "Restless Egg", text: "If you fall into the portal abyss, the client node automatically re-syncs you back to the platform." },
                     { sender: "Guest_404", text: "There's a secret staircase at the East Hub leading all the way up to the Sky Throne!" },
                     { sender: "Diana_M", text: "The mirror monolith in the center of the void reflects the floating platforms beautifully." }
+                ],
+                backrooms: [
+                    { sender: "Diana_M", text: "This wallpaper pattern is endless. I feel like we are looping." },
+                    { sender: "Guest_404", text: "Do you hear that constant 60Hz hum? It's coming from the ceiling." },
+                    { sender: "Restless Egg", text: "Watch out for shadows in the hallway corners." },
+                    { sender: "Guest_404", text: "I found a mirror at the end of the corridor, but it's just reflecting empty space." },
+                    { sender: "Diana_M", text: "There is a portal back to the plaza in the far corner at (16, 16)." }
                 ]
             };
-            
+
             const pool = dialogs[room] || dialogs['plaza'];
             const line = pool[Math.floor(Math.random() * pool.length)];
-            
+
             if (Math.random() < 0.35) {
                 addChatMessage(line.sender, line.text);
             }
@@ -2849,7 +3182,7 @@
 
         chatSendBtn.addEventListener('click', handleSendChat);
         chatInput.addEventListener('keydown', e => {
-            if(e.key === 'Enter') handleSendChat();
+            if (e.key === 'Enter') handleSendChat();
         });
 
         document.getElementById('btnReload').addEventListener('click', () => {
@@ -2860,4 +3193,5 @@
         });
     </script>
 </body>
+
 </html>
